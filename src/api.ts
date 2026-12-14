@@ -1,0 +1,24 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
+import { API_URL } from "./config";
+
+export async function apiFetch(endpoint: string, options: RequestInit = {}) {
+  const token = await AsyncStorage.getItem("token");
+
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(options.headers || {}),
+    },
+  });
+
+  if (response.status === 401) {
+    await AsyncStorage.removeItem("token");
+    router.replace("/login");
+    return null;
+  }
+
+  return await response.json();
+}
