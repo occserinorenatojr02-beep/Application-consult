@@ -55,7 +55,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(data.profile);
     }
   }
-
+// kung succeed ang pag login, i-save ang token sa AsyncStorage ug i-set ang user state. Kung dili succeed, i-return ang error message.
   async function login(email: string, password: string) {
     const response = await fetch(`${API_URL}/login.php`, {
       method: "POST",
@@ -72,7 +72,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     return { success: false, message: data.message || "Login failed." };
   }
-
+// remove ang token sa AsyncStorage ug i-set ang user state to null. I-redirect ang user sa login page.
   async function logout() {
     const savedToken = await AsyncStorage.getItem("token");
     try {
@@ -88,6 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
     router.replace("/login");
   }
+// Provide the user, token, loading state, and auth functions to the context consumers.
 
   return (
     <AuthContext.Provider value={{ user, token, loading, login, logout, refreshProfile }}>
