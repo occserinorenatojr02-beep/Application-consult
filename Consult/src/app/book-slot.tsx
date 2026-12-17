@@ -109,7 +109,7 @@ export default function BookSlotScreen() {
         {submitting ? (
           <ActivityIndicator color="#FFFFFF" />
         ) : (
-          <Text style={styles.submitText}>Confirm 1-on-1 Booking</Text>
+          <Text style={styles.submitText}>Confirm Booking</Text>
         )}
       </Pressable>
     </ScrollView>
