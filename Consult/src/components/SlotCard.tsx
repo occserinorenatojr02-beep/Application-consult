@@ -31,7 +31,7 @@ export function SlotCard({ slot, onBook }: { slot: Slot; onBook: (slot: Slot) =>
       <Text style={styles.location}>Location: {slot.location}</Text>
 
       <Pressable style={styles.btn} onPress={() => onBook(slot)}>
-        <Text style={styles.btnText}>Book 1-on-1 Consultation</Text>
+        <Text style={styles.btnText}>Book Consultation</Text>
       </Pressable>
     </View>
   );
